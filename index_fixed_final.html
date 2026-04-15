@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>English Dictionary</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  margin: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  max-width: 600px;
+  margin: auto;
+}
+
+li {
+  background: #1e293b;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.word {
+  font-weight: bold;
+}
+
+.details {
+  display: none;
+  margin-top: 8px;
+  color: #cbd5e1;
+}
+
+button {
+  margin-top: 5px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>English Dictionary</h1>
+
+<ul id="list"></ul>
+
+<script>
+
+const words = [
+
+{w:"ability", m:"the power to do something", e:"She has the ability to solve problems."},
+{w:"accept", m:"to agree to take something", e:"I accept your offer."},
+{w:"account", m:"a record of money or information", e:"I opened a bank account."},
+{w:"achieve", m:"to succeed in doing something", e:"He achieved his goals."},
+{w:"act", m:"to do something", e:"She acts quickly."},
+{w:"action", m:"something that you do", e:"His actions were helpful."},
+{w:"active", m:"doing many things", e:"She is very active."},
+{w:"activity", m:"something you do", e:"Reading is a good activity."},
+{w:"add", m:"to put something together", e:"Add sugar to the tea."},
+{w:"address", m:"the place where you live", e:"Write your address here."},
+
+{w:"adult", m:"a grown person", e:"He is an adult."},
+{w:"advantage", m:"a good thing", e:"This has many advantages."},
+{w:"advice", m:"suggestions about what to do", e:"She gave me good advice."},
+{w:"affect", m:"to change something", e:"Weather affects mood."},
+{w:"afraid", m:"feeling fear", e:"I am afraid of dogs."},
+{w:"after", m:"later than something", e:"We will go after dinner."},
+{w:"again", m:"one more time", e:"Try again."},
+{w:"age", m:"how old someone is", e:"What is your age?"},
+{w:"ago", m:"before now", e:"He left two hours ago."},
+{w:"agree", m:"to say yes", e:"I agree with you."},
+
+{w:"air", m:"what we breathe", e:"The air is fresh."},
+{w:"all", m:"everything", e:"All students came."},
+{w:"allow", m:"to let something happen", e:"They allow phones."},
+{w:"almost", m:"nearly", e:"I am almost ready."},
+{w:"alone", m:"without others", e:"He is alone."},
+{w:"along", m:"in a line", e:"We walked along the road."},
+{w:"already", m:"before now", e:"I already finished."},
+{w:"also", m:"too", e:"She also came."},
+{w:"always", m:"every time", e:"I always wake early."},
+{w:"amazing", m:"very surprising", e:"The view is amazing."},
+
+{w:"and", m:"used to connect words", e:"Tom and Jerry."},
+{w:"animal", m:"a living creature", e:"The dog is an animal."},
+{w:"another", m:"one more", e:"Give me another chance."},
+{w:"answer", m:"a reply", e:"I know the answer."},
+{w:"any", m:"one or more", e:"Do you have any money?"},
+{w:"anyone", m:"any person", e:"Anyone can come."},
+{w:"anything", m:"any thing", e:"I don’t want anything."},
+{w:"appear", m:"to become visible", e:"He appeared suddenly."},
+{w:"apply", m:"to ask for something", e:"Apply for the job."},
+{w:"area", m:"a place", e:"This area is quiet."},
+
+{w:"argue", m:"to disagree", e:"They argue often."},
+{w:"arm", m:"part of the body", e:"My arm hurts."},
+{w:"around", m:"in a circle", e:"Look around."},
+{w:"arrive", m:"to come to a place", e:"We arrived early."},
+{w:"art", m:"creative work", e:"I like art."},
+{w:"ask", m:"to request information", e:"Ask a question."},
+{w:"at", m:"in a place", e:"She is at home."},
+{w:"attack", m:"to try to hurt", e:"The dog attacked."},
+{w:"attention", m:"focus", e:"Pay attention."},
+{w:"attitude", m:"way of thinking", e:"He has a good attitude."},
+
+{w:"attract", m:"to draw interest", e:"The show attracts people."},
+{w:"audience", m:"people watching", e:"The audience clapped."},
+{w:"author", m:"writer of a book", e:"The author is famous."},
+{w:"available", m:"ready to use", e:"The room is available."},
+{w:"avoid", m:"to stay away", e:"Avoid bad habits."},
+{w:"away", m:"far from here", e:"He went away."},
+{w:"baby", m:"a very young child", e:"The baby is sleeping."},
+{w:"back", m:"behind", e:"Go back."},
+{w:"bad", m:"not good", e:"This is bad."},
+{w:"bag", m:"something to carry items", e:"My bag is heavy."},
+
+{w:"ball", m:"a round object", e:"He kicked the ball."},
+{w:"bank", m:"place for money", e:"Go to the bank."},
+{w:"bar", m:"place to drink", e:"They met at a bar."},
+{w:"base", m:"bottom part", e:"The base is strong."},
+{w:"basic", m:"simple", e:"Basic rules apply."},
+{w:"be", m:"to exist", e:"I want to be happy."},
+{w:"beat", m:"to win", e:"We beat them."},
+{w:"beautiful", m:"very nice to see", e:"She is beautiful."},
+{w:"because", m:"for a reason", e:"I came because I care."},
+{w:"become", m:"to change into", e:"He became rich."},
+
+{w:"bed", m:"a place to sleep", e:"Go to bed."},
+{w:"before", m:"earlier than", e:"Finish before noon."},
+{w:"begin", m:"to start", e:"We begin now."},
+{w:"behavior", m:"how someone acts", e:"Good behavior matters."},
+{w:"behind", m:"at the back", e:"He is behind me."},
+{w:"believe", m:"to think something is true", e:"I believe you."},
+{w:"benefit", m:"a good result", e:"Exercise has benefits."},
+{w:"best", m:"better than all", e:"This is the best."},
+{w:"better", m:"more good", e:"I feel better."},
+{w:"between", m:"in the middle of", e:"Sit between us."},
+{w:"beyond", m:"further than", e:"The road goes beyond the hill."},
+{w:"big", m:"large in size", e:"They live in a big house."},
+{w:"bill", m:"a piece of paper showing money to pay", e:"I paid the bill."},
+{w:"bird", m:"an animal that can fly", e:"The bird is singing."},
+{w:"birth", m:"the time when someone is born", e:"Her birth was in May."},
+{w:"bit", m:"a small piece", e:"Give me a bit of cake."},
+{w:"black", m:"the darkest color", e:"He wears black clothes."},
+{w:"blood", m:"red liquid in the body", e:"Blood is important."},
+{w:"blue", m:"a color like the sky", e:"The sky is blue."},
+{w:"board", m:"a flat piece of wood", e:"Write it on the board."},
+
+{w:"boat", m:"a vehicle for water", e:"They travel by boat."},
+{w:"body", m:"the physical structure of a person", e:"Exercise keeps your body healthy."},
+{w:"bookcase", m:"a shelf for books", e:"The bookcase is full."},
+{w:"born", m:"when someone comes into life", e:"He was born in 2005."},
+{w:"both", m:"two together", e:"Both students passed."},
+{w:"bottle", m:"a container for liquids", e:"The bottle is empty."},
+{w:"bottom", m:"the lowest part", e:"The keys are at the bottom."},
+{w:"box", m:"a container", e:"Put it in the box."},
+{w:"boy", m:"a male child", e:"The boy is playing."},
+{w:"brain", m:"the organ for thinking", e:"The brain controls the body."},
+
+{w:"branch", m:"part of a tree", e:"The bird sat on a branch."},
+{w:"break", m:"to damage something", e:"Don’t break the glass."},
+{w:"breakfast", m:"the first meal of the day", e:"I eat breakfast at 8."},
+{w:"bring", m:"to take something with you", e:"Bring your book."},
+{w:"brother", m:"a male sibling", e:"My brother is tall."},
+{w:"build", m:"to make something", e:"They build houses."},
+{w:"building", m:"a structure", e:"That building is new."},
+{w:"business", m:"work or trade", e:"He runs a business."},
+{w:"busy", m:"having a lot to do", e:"I am busy today."},
+{w:"but", m:"used to show contrast", e:"I tried but failed."},
+
+{w:"buy", m:"to get something by paying", e:"I buy food daily."},
+{w:"by", m:"near or next to", e:"Sit by me."},
+{w:"call", m:"to speak to someone", e:"Call me later."},
+{w:"camera", m:"a device for photos", e:"This camera is good."},
+{w:"can", m:"to be able to", e:"I can swim."},
+{w:"capital", m:"main city", e:"Ankara is the capital."},
+{w:"carpet", m:"floor covering", e:"The carpet is soft."},
+{w:"carry", m:"to hold and move", e:"Carry the bag."},
+{w:"case", m:"a situation", e:"In this case, we wait."},
+{w:"catch", m:"to take something quickly", e:"Catch the ball."},
+
+{w:"cause", m:"the reason for something", e:"What caused the problem?"},
+{w:"center", m:"middle point", e:"Meet in the center."},
+{w:"century", m:"100 years", e:"We live in the 21st century."},
+{w:"certain", m:"sure", e:"I am certain."},
+{w:"chair", m:"a seat", e:"Sit on the chair."},
+{w:"chance", m:"a possibility", e:"I have a chance."},
+{w:"change", m:"to make different", e:"Change your clothes."},
+{w:"character", m:"a person in a story", e:"The character is brave."},
+{w:"charge", m:"to ask money", e:"They charge a fee."},
+{w:"check", m:"to look at something", e:"Check your work."},
+
+{w:"child", m:"a young person", e:"The child is happy."},
+{w:"choice", m:"a decision", e:"Make a choice."},
+{w:"choose", m:"to pick", e:"Choose one."},
+{w:"city", m:"a large town", e:"I live in a city."},
+{w:"class", m:"a group of students", e:"The class starts."},
+{w:"clean", m:"not dirty", e:"Keep it clean."},
+{w:"clear", m:"easy to understand", e:"The answer is clear."},
+{w:"close", m:"near", e:"Stay close."},
+{w:"clothes", m:"things you wear", e:"Buy new clothes."},
+{w:"club", m:"a group of people", e:"Join a club."},
+
+{w:"coach", m:"a trainer", e:"The coach helps us."},
+{w:"cold", m:"low temperature", e:"It is cold today."},
+{w:"collect", m:"to gather", e:"Collect the papers."},
+{w:"college", m:"a place to study", e:"She goes to college."},
+{w:"color", m:"what you see with light", e:"I like this color."},
+{w:"come", m:"to move here", e:"Come here."},
+{w:"common", m:"usual", e:"This is common."},
+{w:"company", m:"a business", e:"He works in a company."},
+{w:"compare", m:"to look at differences", e:"Compare the results."},
+{w:"complete", m:"to finish", e:"Complete the task."},
+
+{w:"computer", m:"an electronic machine", e:"Use the computer."},
+{w:"condition", m:"state of something", e:"The condition is good."},
+{w:"consider", m:"to think about", e:"Consider the idea."},
+{w:"contain", m:"to have inside", e:"The box contains books."},
+{w:"continue", m:"to keep going", e:"Continue working."},
+{w:"control", m:"to manage", e:"Control your actions."},
+{w:"cook", m:"to prepare food", e:"I cook dinner."},
+{w:"cool", m:"a little cold", e:"The weather is cool."},
+{w:"copy", m:"to make the same", e:"Copy the text."},
+{w:"corner", m:"where two lines meet", e:"Stand in the corner."},
+
+{w:"correct", m:"right", e:"Your answer is correct."},
+{w:"cost", m:"price", e:"The cost is high."},
+{w:"could", m:"past of can", e:"I could swim."},
+{w:"country", m:"a nation", e:"Turkey is a country."},
+{w:"course", m:"a series of lessons", e:"Take a course."},
+{w:"cover", m:"to put over something", e:"Cover the table."},
+{w:"create", m:"to make something new", e:"Create a design."},
+{w:"culture", m:"way of life", e:"Culture is important."},
+{w:"cup", m:"a small container", e:"Drink from the cup."},
+{w:"current", m:"happening now", e:"Current events matter."},
+{w:"cut", m:"to divide with something sharp", e:"Cut the paper."},
+{w:"dark", m:"with little or no light", e:"It is dark outside."},
+{w:"data", m:"information", e:"The data is useful."},
+{w:"date", m:"a day of the month", e:"What is the date today?"},
+{w:"daughter", m:"a female child", e:"His daughter is kind."},
+{w:"day", m:"24 hours", e:"Today is a good day."},
+{w:"dead", m:"not alive", e:"The plant is dead."},
+{w:"deal", m:"an agreement", e:"They made a deal."},
+{w:"death", m:"the end of life", e:"Death is natural."},
+{w:"decide", m:"to choose", e:"Decide quickly."},
+
+{w:"decision", m:"a choice", e:"It was a hard decision."},
+{w:"deep", m:"far down", e:"The water is deep."},
+{w:"defend", m:"to protect", e:"Defend your ideas."},
+{w:"degree", m:"a level of education", e:"He has a degree."},
+{w:"deliver", m:"to bring something", e:"Deliver the package."},
+{w:"demand", m:"a strong request", e:"There is high demand."},
+{w:"depend", m:"to need something", e:"It depends on you."},
+{w:"describe", m:"to explain", e:"Describe the picture."},
+{w:"design", m:"a plan or drawing", e:"This design is modern."},
+{w:"desk", m:"a table for work", e:"My desk is clean."},
+
+{w:"detail", m:"a small part", e:"Check every detail."},
+{w:"develop", m:"to grow or improve", e:"Develop your skills."},
+{w:"die", m:"to stop living", e:"Plants die without water."},
+{w:"difference", m:"not the same", e:"There is a difference."},
+{w:"different", m:"not the same", e:"We are different."},
+{w:"difficult", m:"not easy", e:"This is difficult."},
+{w:"dinner", m:"evening meal", e:"Dinner is ready."},
+{w:"direction", m:"a way to go", e:"Follow the direction."},
+{w:"director", m:"a leader", e:"The director spoke."},
+{w:"discover", m:"to find", e:"Discover new things."},
+
+{w:"discuss", m:"to talk about", e:"Discuss the topic."},
+{w:"disease", m:"an illness", e:"The disease spreads."},
+{w:"do", m:"to perform", e:"Do your homework."},
+{w:"doctor", m:"a medical person", e:"Visit the doctor."},
+{w:"dog", m:"a common animal", e:"The dog runs fast."},
+{w:"door", m:"entry to a room", e:"Close the door."},
+{w:"down", m:"toward the ground", e:"Sit down."},
+{w:"draw", m:"to make a picture", e:"Draw a house."},
+{w:"dream", m:"thoughts in sleep", e:"I had a dream."},
+{w:"dress", m:"clothes", e:"She wears a dress."},
+
+{w:"drink", m:"to take liquid", e:"Drink water."},
+{w:"drive", m:"to control a car", e:"Drive carefully."},
+{w:"drop", m:"to fall", e:"Drop the ball."},
+{w:"dry", m:"not wet", e:"The clothes are dry."},
+{w:"during", m:"in the time of", e:"During class, be quiet."},
+{w:"each", m:"every one", e:"Each student passed."},
+{w:"early", m:"before time", e:"Wake up early."},
+{w:"earth", m:"the planet", e:"Earth is our home."},
+{w:"east", m:"direction", e:"The sun rises in the east."},
+{w:"easy", m:"not hard", e:"This is easy."},
+
+{w:"eat", m:"to have food", e:"Eat your lunch."},
+{w:"education", m:"learning", e:"Education is important."},
+{w:"effect", m:"a result", e:"The effect was clear."},
+{w:"effort", m:"hard work", e:"Make an effort."},
+{w:"eight", m:"number 8", e:"I have eight apples."},
+{w:"either", m:"one or the other", e:"Either is fine."},
+{w:"else", m:"other", e:"Anything else?"},
+{w:"employee", m:"a worker", e:"The employee arrived."},
+{w:"end", m:"final part", e:"This is the end."},
+{w:"energy", m:"power", e:"I have energy."},
+
+{w:"enjoy", m:"to like something", e:"Enjoy the game."},
+{w:"enough", m:"as much as needed", e:"That is enough."},
+{w:"enter", m:"to go in", e:"Enter the room."},
+{w:"environment", m:"natural world", e:"Protect the environment."},
+{w:"especially", m:"more than others", e:"I like it especially."},
+{w:"even", m:"also", e:"Even he knows."},
+{w:"evening", m:"time after afternoon", e:"Good evening."},
+{w:"event", m:"something that happens", e:"The event was fun."},
+{w:"ever", m:"at any time", e:"Have you ever tried?"},
+{w:"every", m:"all", e:"Every student came."},
+
+{w:"everyone", m:"all people", e:"Everyone is here."},
+{w:"everything", m:"all things", e:"Everything is ready."},
+{w:"example", m:"a sample", e:"Give an example."},
+{w:"excited", m:"very happy", e:"I am excited."},
+{w:"exercise", m:"physical activity", e:"Do exercise daily."},
+{w:"exist", m:"to be real", e:"Does it exist?"},
+{w:"expect", m:"to think will happen", e:"I expect success."},
+{w:"experience", m:"something you do", e:"It was a good experience."},
+{w:"explain", m:"to make clear", e:"Explain the lesson."},
+{w:"eye", m:"body part for seeing", e:"My eye hurts."},
+{w:"face", m:"front part of the head", e:"She has a smiling face."},
+{w:"fact", m:"something true", e:"This is a fact."},
+{w:"fail", m:"to not succeed", e:"He failed the test."},
+{w:"fall", m:"to go down", e:"Leaves fall in autumn."},
+{w:"family", m:"people related to you", e:"My family is big."},
+{w:"far", m:"a long distance", e:"The school is far."},
+{w:"fast", m:"quick", e:"He runs fast."},
+{w:"father", m:"male parent", e:"My father works hard."},
+{w:"feel", m:"to experience emotion", e:"I feel happy."},
+{w:"feeling", m:"emotion", e:"It’s a nice feeling."},
+
+{w:"few", m:"not many", e:"Few people came."},
+{w:"field", m:"open land", e:"The field is green."},
+{w:"fight", m:"to argue or battle", e:"They fight often."},
+{w:"figure", m:"a number or shape", e:"Look at this figure."},
+{w:"fill", m:"to make full", e:"Fill the glass."},
+{w:"film", m:"a movie", e:"Watch a film."},
+{w:"final", m:"last", e:"This is final."},
+{w:"find", m:"to discover", e:"Find the answer."},
+{w:"fine", m:"good", e:"I feel fine."},
+{w:"finish", m:"to complete", e:"Finish your work."},
+
+{w:"fire", m:"heat and flames", e:"The fire is hot."},
+{w:"first", m:"number one", e:"He is first."},
+{w:"fish", m:"an animal in water", e:"Fish can swim."},
+{w:"five", m:"number 5", e:"I have five books."},
+{w:"floor", m:"bottom of a room", e:"Clean the floor."},
+{w:"fly", m:"to move in air", e:"Birds fly."},
+{w:"follow", m:"to go after", e:"Follow me."},
+{w:"food", m:"what we eat", e:"Food is ready."},
+{w:"foot", m:"part of the body", e:"My foot hurts."},
+{w:"for", m:"because of", e:"This is for you."},
+
+{w:"force", m:"power", e:"Use force carefully."},
+{w:"form", m:"a type or shape", e:"Fill the form."},
+{w:"forward", m:"ahead", e:"Move forward."},
+{w:"four", m:"number 4", e:"There are four chairs."},
+{w:"free", m:"no cost", e:"This is free."},
+{w:"friend", m:"a person you like", e:"He is my friend."},
+{w:"from", m:"starting point", e:"I am from Turkey."},
+{w:"front", m:"the forward part", e:"Sit in front."},
+{w:"full", m:"completely filled", e:"The glass is full."},
+{w:"fun", m:"enjoyment", e:"The game is fun."},
+
+{w:"future", m:"time ahead", e:"Think about the future."},
+{w:"game", m:"an activity for fun", e:"Play a game."},
+{w:"garden", m:"place for plants", e:"The garden is big."},
+{w:"gas", m:"air-like substance", e:"Gas is used for cooking."},
+{w:"general", m:"common", e:"In general, it’s good."},
+{w:"get", m:"to receive", e:"I get gifts."},
+{w:"girl", m:"female child", e:"The girl is singing."},
+{w:"give", m:"to provide", e:"Give me that."},
+{w:"glass", m:"a material or container", e:"Drink from the glass."},
+{w:"go", m:"to move", e:"Go home."},
+
+{w:"goal", m:"something you want", e:"Reach your goal."},
+{w:"good", m:"nice", e:"This is good."},
+{w:"government", m:"people who rule a country", e:"The government decided."},
+{w:"great", m:"very good", e:"That is great."},
+{w:"green", m:"a color", e:"The grass is green."},
+{w:"group", m:"a number of people", e:"Join the group."},
+{w:"grow", m:"to get bigger", e:"Plants grow fast."},
+{w:"guess", m:"to try to answer", e:"Guess the answer."},
+{w:"gun", m:"a weapon", e:"The gun is dangerous."},
+{w:"guy", m:"a man", e:"That guy is funny."},
+
+{w:"hair", m:"on your head", e:"Her hair is long."},
+{w:"half", m:"50 percent", e:"Half is enough."},
+{w:"hand", m:"part of the body", e:"Raise your hand."},
+{w:"happen", m:"to take place", e:"What happened?"},
+{w:"happy", m:"feeling good", e:"I am happy."},
+{w:"hard", m:"difficult", e:"This is hard."},
+{w:"have", m:"to own", e:"I have a car."},
+{w:"he", m:"male person", e:"He is here."},
+{w:"head", m:"top of the body", e:"My head hurts."},
+{w:"health", m:"condition of body", e:"Health is important."},
+
+{w:"hear", m:"to listen", e:"I hear music."},
+{w:"heart", m:"organ in body", e:"The heart beats."},
+{w:"heat", m:"high temperature", e:"The heat is strong."},
+{w:"heavy", m:"not light", e:"The bag is heavy."},
+{w:"help", m:"to assist", e:"Help me please."},
+{w:"her", m:"belonging to a female", e:"This is her book."},
+{w:"here", m:"in this place", e:"Come here."},
+{w:"high", m:"tall", e:"The mountain is high."},
+{w:"him", m:"object form of he", e:"Give him the book."},
+{w:"his", m:"belonging to him", e:"This is his car."},
+{w:"history", m:"study of the past", e:"I like history."},
+{w:"hold", m:"to keep in hand", e:"Hold this."},
+{w:"home", m:"place where you live", e:"I am at home."},
+{w:"hope", m:"to want something good", e:"I hope you win."},
+{w:"horse", m:"a large animal", e:"The horse runs fast."},
+{w:"hospital", m:"place for sick people", e:"He is in hospital."},
+{w:"hot", m:"high temperature", e:"The weather is hot."},
+{w:"hotel", m:"place to stay", e:"We stayed in a hotel."},
+{w:"hour", m:"60 minutes", e:"Wait one hour."},
+{w:"house", m:"a building to live", e:"My house is big."},
+
+{w:"how", m:"in what way", e:"How are you?"},
+{w:"however", m:"but", e:"I tried, however I failed."},
+{w:"huge", m:"very big", e:"This is huge."},
+{w:"human", m:"a person", e:"Humans need water."},
+{w:"hundred", m:"number 100", e:"I have one hundred lira."},
+{w:"husband", m:"a married man", e:"Her husband works."},
+{w:"idea", m:"a thought", e:"That is a good idea."},
+{w:"identify", m:"to recognize", e:"Identify the problem."},
+{w:"if", m:"in case", e:"If it rains, stay home."},
+{w:"important", m:"having value", e:"This is important."},
+
+{w:"improve", m:"to get better", e:"Improve your skills."},
+{w:"include", m:"to have as part", e:"Include your name."},
+{w:"increase", m:"to grow", e:"Prices increase."},
+{w:"indeed", m:"really", e:"It is indeed true."},
+{w:"information", m:"facts or details", e:"Give me information."},
+{w:"inside", m:"in the inner part", e:"Go inside."},
+{w:"instead", m:"in place of", e:"Drink tea instead."},
+{w:"interest", m:"curiosity", e:"I have interest in art."},
+{w:"interesting", m:"not boring", e:"The book is interesting."},
+{w:"into", m:"to the inside", e:"Go into the room."},
+
+{w:"issue", m:"a problem", e:"We have an issue."},
+{w:"it", m:"a thing", e:"It is good."},
+{w:"item", m:"a single thing", e:"This item is cheap."},
+{w:"job", m:"work", e:"I have a job."},
+{w:"join", m:"to become part", e:"Join the team."},
+{w:"just", m:"only", e:"I just arrived."},
+{w:"keep", m:"to continue having", e:"Keep the book."},
+{w:"key", m:"tool to open", e:"This key opens the door."},
+{w:"kid", m:"child", e:"The kid is playing."},
+{w:"kind", m:"type or nice", e:"She is kind."},
+
+{w:"kitchen", m:"room for cooking", e:"The kitchen is clean."},
+{w:"know", m:"to understand", e:"I know the answer."},
+{w:"knowledge", m:"information in mind", e:"Knowledge is power."},
+{w:"land", m:"ground", e:"The land is wide."},
+{w:"language", m:"system of words", e:"English is a language."},
+{w:"large", m:"big", e:"This is large."},
+{w:"last", m:"final", e:"This is the last one."},
+{w:"late", m:"after time", e:"I am late."},
+{w:"laugh", m:"to smile with sound", e:"They laugh a lot."},
+{w:"law", m:"rules", e:"Follow the law."},
+
+{w:"lead", m:"to guide", e:"Lead the group."},
+{w:"learn", m:"to gain knowledge", e:"Learn English."},
+{w:"leave", m:"to go away", e:"Leave now."},
+{w:"left", m:"direction", e:"Turn left."},
+{w:"leg", m:"part of body", e:"My leg hurts."},
+{w:"less", m:"smaller amount", e:"Use less sugar."},
+{w:"let", m:"to allow", e:"Let me go."},
+{w:"letter", m:"written message", e:"Write a letter."},
+{w:"level", m:"stage", e:"Next level."},
+{w:"life", m:"living state", e:"Life is short."},
+
+{w:"light", m:"brightness", e:"Turn on the light."},
+{w:"like", m:"to enjoy", e:"I like music."},
+{w:"line", m:"long mark", e:"Draw a line."},
+{w:"list", m:"series of items", e:"Make a list."},
+{w:"listen", m:"to hear carefully", e:"Listen to me."},
+{w:"little", m:"small", e:"A little water."},
+{w:"live", m:"to exist", e:"I live here."},
+{w:"local", m:"nearby", e:"Local people."},
+{w:"long", m:"not short", e:"A long road."},
+{w:"look", m:"to see", e:"Look at this."},
+
+{w:"lose", m:"to not have", e:"Don’t lose it."},
+{w:"lot", m:"many", e:"A lot of people."},
+{w:"love", m:"strong like", e:"I love you."},
+{w:"low", m:"not high", e:"Low price."},
+{w:"machine", m:"a device", e:"The machine works."},
+{w:"main", m:"most important", e:"Main idea."},
+{w:"make", m:"to create", e:"Make a cake."},
+{w:"man", m:"adult male", e:"The man is tall."},
+{w:"many", m:"a lot", e:"Many people came."},
+{w:"market", m:"place to buy", e:"Go to the market."},
+
+{w:"matter", m:"a situation", e:"It doesn’t matter."},
+{w:"may", m:"possible", e:"It may rain."},
+{w:"maybe", m:"perhaps", e:"Maybe later."},
+{w:"me", m:"object form of I", e:"Call me."},
+{w:"mean", m:"to express", e:"What do you mean?"},
+{w:"measure", m:"to find size", e:"Measure it."},
+{w:"meet", m:"to see someone", e:"Meet me."},
+{w:"member", m:"part of group", e:"Team member."},
+{w:"memory", m:"ability to remember", e:"My memory is good."},
+{w:"mention", m:"to say briefly", e:"He mentioned it."},
+
+{w:"message", m:"information sent", e:"Send a message."},
+{w:"middle", m:"center", e:"In the middle."},
+{w:"might", m:"possible", e:"It might work."},
+{w:"mile", m:"distance unit", e:"Walk a mile."},
+{w:"milk", m:"white drink", e:"Drink milk."},
+{w:"mind", m:"thinking part", e:"Open your mind."},
+{w:"minute", m:"60 seconds", e:"Wait a minute."},
+{w:"miss", m:"to not catch", e:"I miss the bus."},
+{w:"model", m:"example", e:"Follow the model."},
+{w:"modern", m:"new style", e:"Modern design."}
+];
+
+const list = document.getElementById("list");
+
+words.forEach((item, index) => {
+  const li = document.createElement("li");
+
+  li.innerHTML = `
+    <div class="word">${item.w}</div>
+    <div class="details" id="d${index}">
+      Meaning: ${item.m}<br>
+      Example: ${item.e}<br>
+      <button onclick="speak('${item.w}')">Speak</button>
+    </div>
+  `;
+
+  li.onclick = () => {
+    const d = document.getElementById("d"+index);
+    d.style.display = d.style.display === "block" ? "none" : "block";
+  };
+
+  list.appendChild(li);
+});
+
+function speak(word){
+  const utter = new SpeechSynthesisUtterance(word);
+  utter.lang = "en-US";
+  speechSynthesis.speak(utter);
+}
+
+</script>
+
+</body>
+</html>
